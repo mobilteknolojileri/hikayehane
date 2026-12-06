@@ -1,0 +1,49 @@
+# Local only: competitor research holds other apps' screenshots and internal notes.
+docs/analysis/
+docs/private/
+
+# Personal Claude Code settings and notes.
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Secrets never go to the repo. Edge Function secrets live in Supabase.
+.env
+.env.*
+!.env.example
+# pnpm settings live in pnpm-workspace.yaml, so an .npmrc only ever holds registry auth.
+.npmrc
+*.jks
+*.keystore
+*.p8
+*.p12
+*.pem
+*.key
+google-services.json
+GoogleService-Info.plist
+play-service-account*.json
+credentials.json
+supabase/.temp/
+supabase/.branches/
+supabase/functions/.env
+
+# Expo and Node.
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+coverage/
+*.tsbuildinfo
+.metro-health-check*
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+.DS_Store
+example
+
+# Native builds. Android and iOS folders are generated from app.json.
+/android
+/ios
+.kotlin/
+*.orig.*
+*.mobileprovision

@@ -1,0 +1,26 @@
+# Local gates. CI runs the same pnpm scripts, because hooks can be skipped.
+pre-commit:
+  parallel: true
+  jobs:
+    - name: format and lint
+      group:
+        piped: true
+        jobs:
+          - name: prettier
+            run: pnpm exec prettier --write --ignore-unknown {staged_files}
+            stage_fixed: true
+          - name: eslint
+            glob: '*.{ts,tsx,js,jsx,mjs,cjs}'
+            run: pnpm exec eslint --max-warnings 0 --no-warn-ignored {staged_files}
+    - name: gitleaks
+      run: gitleaks git --pre-commit --staged --redact --no-banner
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: pnpm exec commitlint --edit {1}
+
+pre-push:
+  jobs:
+    - name: check
+      run: pnpm check

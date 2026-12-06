@@ -1,0 +1,23 @@
+{
+  "cli": {
+    "version": ">= 27.11.0"
+  },
+  "build": {
+    "base": {
+      "node": "24.22.3",
+      "pnpm": "11.29.0"
+    },
+    "development": {
+      "extends": "base",
+      "developmentClient": true,
+      "distribution": "internal"
+    },
+    "preview": {
+      "extends": "base",
+      "distribution": "internal"
+    },
+    "production": {
+      "extends": "base"
+    }
+  }
+}

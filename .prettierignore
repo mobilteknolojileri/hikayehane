@@ -1,0 +1,9 @@
+pnpm-lock.yaml
+LICENSE
+docs/private/
+docs/analysis/
+coverage/
+.expo/
+dist/
+# Prettier reformats the Markdown inside its template code fences, which changes the templates.
+.claude/skills/docs/SKILL.md
