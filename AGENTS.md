@@ -31,8 +31,9 @@ Conventional Commits, enforced by commitlint (`commitlint.config.js`). The heade
 
 - `pnpm install` installs dependencies and the lefthook git hooks. `package.json` pins pnpm, and `.node-version` pins Node.
 - `pnpm start` starts Metro. Stop it before `pnpm install` or `pnpm add`, because on Windows it locks `node_modules`.
-- `pnpm check` runs every gate in order: `format:check`, `lint`, `typecheck`, `test`, `test:repo`, and `check:locales`. The pre-push hook runs it too.
+- `pnpm check` runs every gate in order: `format:check`, `lint`, `typecheck`, `test:coverage`, `test:repo`, `check:locales`, and `check:licenses`. The pre-push hook and CI run it too.
 - `pnpm test` runs Jest. `pnpm test:coverage` also enforces the coverage threshold.
+- `pnpm check:licenses` fails when a production dependency's license isn't compatible with AGPL-3.0-or-later.
 - `pnpm test:repo` runs the `node:test` suites for the Claude hooks, the lint rules, and the repo scripts.
 - `pnpm format` formats the repo with Prettier.
 - The pre-commit hook runs Prettier, ESLint, and gitleaks on staged files, so `gitleaks` must be on your PATH.

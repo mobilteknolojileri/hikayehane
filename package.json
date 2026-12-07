@@ -1,6 +1,6 @@
 {
   "name": "hikayehane",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "private": true,
   "license": "AGPL-3.0-or-later",
   "main": "expo-router/entry",
@@ -20,7 +20,8 @@
     "test:coverage": "jest --coverage",
     "test:repo": "node --test scripts/*.test.mjs .claude/hooks/guards.test.mjs",
     "check:locales": "node scripts/check-locales.mjs",
-    "check": "pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm run test && pnpm run test:repo && pnpm run check:locales"
+    "check:licenses": "node scripts/check-licenses.mjs",
+    "check": "pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm run test:coverage && pnpm run test:repo && pnpm run check:locales && pnpm run check:licenses"
   },
   "dependencies": {
     "@expo/ui": "~58.1.0",

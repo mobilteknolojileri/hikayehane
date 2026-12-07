@@ -3,3 +3,5 @@ minimumReleaseAge: 1440
 allowBuilds:
   '@parcel/watcher': false
   lefthook: true
+trustPolicy: no-downgrade
+trustPolicyIgnoreAfter: 43200

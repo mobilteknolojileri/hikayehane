@@ -39,3 +39,9 @@ test('every eas.json build profile that sets node matches .node-version', () => 
     assert.equal(profile.node, nodeVersion, `build.${name}.node`);
   }
 });
+
+test('package.json version matches app.json expo.version', () => {
+  const { version } = readJson('package.json');
+  const { expo } = readJson('app.json');
+  assert.equal(expo.version, version, 'app.json expo.version');
+});

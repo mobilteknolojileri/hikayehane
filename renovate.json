@@ -1,0 +1,122 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:best-practices"],
+  "ignorePresets": [":pinDevDependencies", ":configMigration"],
+  "semanticCommits": "enabled",
+  "semanticCommitScope": "deps",
+  "timezone": "Europe/Istanbul",
+  "vulnerabilityAlerts": { "enabled": true },
+  "packageRules": [
+    {
+      "description": "Majors wait for approval on the Dependency Dashboard (D-31).",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Packages that `expo install --check` governs move with `pnpm exec expo install --fix`, not Renovate (D-31). In-range patches still arrive through lock file maintenance. @react-native/jest-preset tracks react-native. The TypeScript (D-21) and Jest (D-24) holds are checked by hand at each SDK upgrade.",
+      "matchPackageNames": [
+        "expo",
+        "expo-*",
+        "@expo/*",
+        "eslint-config-expo",
+        "jest-expo",
+        "react",
+        "react-native",
+        "react-native-gesture-handler",
+        "react-native-reanimated",
+        "react-native-safe-area-context",
+        "react-native-screens",
+        "react-native-worklets",
+        "@types/react",
+        "@react-native/jest-preset",
+        "typescript",
+        "jest",
+        "@types/jest"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "The engines range is set by hand with the toolchain pins (D-20).",
+      "matchDepTypes": ["engines"],
+      "enabled": false
+    },
+    {
+      "description": "Hold ESLint below 10 (D-23).",
+      "matchPackageNames": ["eslint"],
+      "allowedVersions": "<10"
+    },
+    {
+      "description": "Hold NativeWind below 5 (D-22).",
+      "matchPackageNames": ["nativewind"],
+      "allowedVersions": "<5"
+    },
+    {
+      "description": "Hold Tailwind CSS below 4 (D-22).",
+      "matchPackageNames": ["tailwindcss"],
+      "allowedVersions": "<4"
+    },
+    {
+      "description": "Hold pnpm below 12 in every file that pins it (D-20).",
+      "matchPackageNames": ["pnpm"],
+      "allowedVersions": "<12"
+    },
+    {
+      "description": "Hold Node below 25 in every file that pins it (D-20). Matched by depName, since actions/setup-node reports another packageName.",
+      "matchDepNames": ["node"],
+      "allowedVersions": "<25"
+    },
+    {
+      "description": "One PR for all GitHub Actions, after a 3-day wait (D-31).",
+      "matchManagers": ["github-actions"],
+      "groupName": "github actions",
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "devDependency minor and patch updates merge after green ci (D-31).",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true,
+      "platformAutomerge": true
+    },
+    {
+      "description": "lefthook never merges itself. It is the only package with `allowBuilds: true`, so its install script runs on the owner's machine (D-31).",
+      "matchPackageNames": ["lefthook"],
+      "automerge": false
+    },
+    {
+      "description": "One PR moves the Node and pnpm pins in .node-version, packageManager, eas.json, and workflows, since a repo test fails when they differ (D-20). It never merges itself.",
+      "matchDepNames": ["node", "pnpm"],
+      "groupName": "toolchain pins",
+      "automerge": false
+    }
+  ],
+  "customManagers": [
+    {
+      "description": "Node pin for EAS builds (D-20).",
+      "customType": "jsonata",
+      "fileFormat": "json",
+      "managerFilePatterns": ["/^eas\\.json$/"],
+      "matchStrings": ["{ \"currentValue\": build.base.node }"],
+      "depNameTemplate": "node",
+      "datasourceTemplate": "node-version"
+    },
+    {
+      "description": "pnpm pin for EAS builds (D-20).",
+      "customType": "jsonata",
+      "fileFormat": "json",
+      "managerFilePatterns": ["/^eas\\.json$/"],
+      "matchStrings": ["{ \"currentValue\": build.base.pnpm }"],
+      "depNameTemplate": "pnpm",
+      "datasourceTemplate": "npm"
+    },
+    {
+      "description": "Tool versions in workflows, marked by a `# renovate: datasource=... depName=...` line above a `*_VERSION` key. Update the matching `*_SHA256` by hand from the release's checksums.",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+[A-Z0-9_]+_VERSION:\\s*['\"]?(?<currentValue>[^'\"\\s]+)['\"]?"
+      ],
+      "extractVersionTemplate": "^v?(?<version>.+)$"
+    }
+  ]
+}

@@ -44,5 +44,6 @@ The `guard-git` hook blocks each of these:
 - Add a `Co-Authored-By` trailer.
 - Skip hooks with `--no-verify`, `-n`, or `core.hooksPath`.
 - Throw work away: `reset --hard`, `clean -f`, a path `checkout`, `checkout -f`, `restore` of the working tree, `branch -D`, `stash drop`.
+- Change GitHub with `gh`: `gh api` writes, merges, secrets, releases, and other non-read subcommands. The owner runs those from a PowerShell block (see the `ci` skill).
 
 The hook can't see the remote, so this one is on you: never amend or rewrite a commit the owner has already pushed.
