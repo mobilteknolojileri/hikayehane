@@ -28,7 +28,7 @@ CodeQL runs from GitHub's default setup and has no file. Dependabot alerts are o
 | `workflows`         | `actionlint`, then `zizmor .github`                                                                          |
 | `dependency-review` | Read the job summary on GitHub                                                                               |
 
-Read runs with `gh run list` and `gh run view <id> --log-failed`. Run actionlint at the version pinned in `ci.yml`, and zizmor at the version that the pinned `zizmor-action` installs. If they aren't on the PATH, download the release, check its SHA-256, and keep it outside the repo.
+Read runs with `gh run list` and `gh run view <id> --log-failed`. When a job fails only on GitHub, rerun its command locally with `CI=true` first, because some tools change behavior under it (typescript-eslint turns on single-run type checking). Run actionlint at the version pinned in `ci.yml`, and zizmor at the version that the pinned `zizmor-action` installs. If they aren't on the PATH, download the release, check its SHA-256, and keep it outside the repo.
 
 A pull request's title becomes the squash commit on `main` with ` (#<number>)` added, so CI lints the title with that suffix.
 

@@ -8,10 +8,14 @@ import { configs as tsConfigs } from 'typescript-eslint';
 const root = fileURLToPath(new URL('../', import.meta.url));
 
 // Typed rules need a real file on disk, so they are off here. The cases below
-// only cover rules that read syntax.
+// only cover rules that read syntax. With CI=true, typescript-eslint infers a
+// single run and builds a type-aware program anyway, so that inference is off too.
 const eslint = new ESLint({
   cwd: root,
-  overrideConfig: [tsConfigs.disableTypeChecked],
+  overrideConfig: [
+    tsConfigs.disableTypeChecked,
+    { languageOptions: { parserOptions: { disallowAutomaticSingleRunInference: true } } },
+  ],
 });
 
 // Virtual files import modules that don't exist, so resolution errors are noise.
