@@ -7,3 +7,14 @@ coverage/
 dist/
 # Prettier reformats the Markdown inside its template code fences, which changes the templates.
 .claude/skills/docs/SKILL.md
+# Vendored skills stay byte-identical to upstream, so updates diff cleanly. The list is in .claude/vendored-skills.md.
+.claude/skills/eas-app-stores/
+.claude/skills/expo-animation/
+.claude/skills/expo-data-fetching/
+.claude/skills/expo-dev-client/
+.claude/skills/expo-module/
+.claude/skills/expo-router/
+.claude/skills/expo-ui/
+.claude/skills/expo-upgrade/
+.claude/skills/react-native-best-practices/
+.claude/skills/react-native-testing/

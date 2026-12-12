@@ -5,6 +5,9 @@ docs/private/
 # Personal Claude Code settings and notes.
 .claude/settings.local.json
 CLAUDE.local.md
+# Local only: these vendor skills ship without a LICENSE file, so they can't be redistributed.
+.claude/skills/swm-react-native-best-practices/
+.claude/skills/vercel-react-native-skills/
 
 # Secrets never go to the repo. Edge Function secrets live in Supabase.
 .env
