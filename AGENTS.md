@@ -22,6 +22,7 @@ Everything in the repo is English: code, comments, commits, docs, and agent file
 - Public: `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, and the issue and pull request templates in `.github/`.
 - Owner only, gitignored: `docs/private/` holds the product spec, the architecture, decisions (`D-NN`), and tasks (`T-NN`). `docs/analysis/` holds competitor research.
 - Open gitignored docs by path, since a search from the repo root can skip them.
+- `LICENSE`, `LICENSE-PERMISSIONS`, and `NOTICE` change only when the owner asks, because a published permission can't be withdrawn.
 - If you don't have `docs/private/`, follow this file and the code.
 
 ## Commits

@@ -1,0 +1,44 @@
+Hikayehane
+Copyright (C) mobilteknolojileri and contributors
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as
+published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Affero
+General Public License for more details.
+
+The file LICENSE holds the license text. The file LICENSE-PERMISSIONS
+holds additional permissions for app stores, Google Play services, and
+the name, icon, and logo.
+Source: https://github.com/mobilteknolojileri/hikayehane
+
+Name and icon
+
+The terms below are additional terms under section 7(c) and 7(e) of
+version 3 of the license. They apply to every file in this repository
+that the license covers.
+
+1. The license gives you no right under trademark law to the name
+   "Hikayehane" or to the Hikayehane app icon and logo. You may use the
+   name in plain words to say truthfully where your work comes from,
+   for example "based on Hikayehane".
+
+2. A modified version must be marked as different from the original.
+   Give it its own name and its own icon, in the app and in every store
+   listing, and do not present it as Hikayehane or as made or approved
+   by the Hikayehane maintainer. This term does not apply to versions
+   the maintainer publishes as Hikayehane.
+
+3. Do not misrepresent who made any part of this material.
+
+4. The Hikayehane app icon and logo artwork are not licensed under the
+   GNU Affero General Public License. All rights in them are reserved.
+   The placeholder images from the Expo project template are not part of
+   that artwork.
+
+The maintainer can permit a use in writing that these terms do not
+allow. Ask at hikayehane@mobilteknolojileri.com.

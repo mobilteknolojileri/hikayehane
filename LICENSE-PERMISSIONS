@@ -1,0 +1,79 @@
+Hikayehane: additional permissions
+
+Copyright (C) mobilteknolojileri and contributors
+
+Hikayehane is licensed under the GNU Affero General Public License,
+version 3 or any later version (the "AGPL"). The file LICENSE holds its
+text. The permissions below are additional permissions under section 7
+of version 3 of the AGPL. They add to the AGPL and take nothing away
+from it. "Convey", "covered work", "object code", and "Corresponding
+Source" mean what they mean in the AGPL. If you follow a later version
+of the AGPL, these permissions apply in the same way, as far as that
+version allows additional permissions.
+
+1. App stores
+
+You may convey a covered work in object code form through an app store,
+such as Google Play or the Apple App Store, even though the store or
+its operator:
+
+  (i) makes recipients accept the store's own terms, and those terms
+      limit how a recipient may use, copy, share, or change the copy the
+      store delivers; or
+
+  (ii) signs, encrypts, or wraps that copy, or controls the devices and
+       accounts on which it installs and runs.
+
+This is an exception from sections 3, 10, and 12 of the AGPL, and it
+reaches only as far as the store requires. It applies only while you
+meet all of these conditions:
+
+  a) You comply with the AGPL in every other respect, and you add no
+     restriction of your own.
+
+  b) The Corresponding Source of the exact version you convey is
+     available to anyone, free of charge and under the AGPL, from a
+     public place that puts none of the store's limits on it, such as a
+     public source repository.
+
+  c) The store listing or the app itself tells recipients where to get
+     that source.
+
+  d) You follow the name and icon terms in the file NOTICE.
+
+Every recipient still receives from the licensors all the rights the
+AGPL gives. This permission limits nothing a recipient may do under the
+AGPL with the source, or with object code the recipient gets outside the
+store. Only the store's own terms may limit the copy the store delivers.
+
+2. Google Play services
+
+If you modify a covered work by linking or combining it with the client
+libraries that Google publishes for Android apps in the Maven groups
+com.google.android.gms and com.google.android.play, or with modified
+versions of those libraries, you may convey the resulting work, even
+though Google licenses those libraries under terms that are not
+compatible with the AGPL. The Corresponding Source of the resulting
+work need not include the source code of those libraries. It must
+include the source code of everything else. This permission does not
+cover the advertising libraries in those groups.
+
+3. Name, icon, and logo
+
+You may convey a covered work together with the name, app icon, and
+logo of the app it ships as, even when that icon and logo are not
+licensed under the AGPL. This permission gives you no right to anyone's
+name, icon, or logo. The file NOTICE holds the terms for Hikayehane's.
+
+Scope
+
+These permissions cover only the parts of Hikayehane whose copyright
+holders gave them: the maintainer's work and every contribution made as
+CONTRIBUTING.md describes. They do not cover third-party components,
+which keep their own licenses.
+
+Removing these permissions
+
+As section 7 of the AGPL allows, you may remove these permissions from
+any copy you convey. A copy without them is under the AGPL and
+the terms in NOTICE.

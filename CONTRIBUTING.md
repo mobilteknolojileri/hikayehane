@@ -2,7 +2,7 @@
 
 ## Status
 
-Outside pull requests aren't merged yet, because the maintainer is still preparing the license permission that lets the app ship through app stores. Issues are welcome in the meantime, in English or Turkish, for a bug or an idea.
+Outside pull requests are welcome. Issues are welcome too, in English or Turkish, for a bug or an idea.
 
 Two kinds of report never go in an issue. Report a security vulnerability privately, as [SECURITY.md](SECURITY.md) explains. Report a story or other content with the report option in the app.
 
@@ -42,7 +42,7 @@ Every pull request is squash-merged, so its title becomes the only commit on `ma
 
 ## Sign off your commits
 
-Every commit in your pull request needs a `Signed-off-by: Name <email>` line that matches the commit's author or committer. With it, you certify the Developer Certificate of Origin below. The `commits` job in CI fails when a commit has no matching sign-off.
+Every commit in your pull request needs a `Signed-off-by: Name <email>` line that matches the commit's author or committer. With it, you certify the Developer Certificate of Origin below and license your contribution as [License of contributions](#license-of-contributions) says. The `commits` job in CI fails when a commit has no matching sign-off.
 
 - Sign off as you commit: `git commit -s`.
 - Check your branch before you push: `pnpm check:dco main..HEAD`.
@@ -96,11 +96,23 @@ By making a contribution to this project, I certify that:
 4. Open the pull request and fill in its template.
 5. Wait for CI. GitHub holds workflow runs for pull requests from outside contributors until the maintainer approves them.
 6. Get the `ci` check green. It's the only required check, and it passes when every other job passes.
-7. Once outside pull requests can merge, the maintainer reviews yours and squash-merges it. There's no promised review time.
+7. The maintainer reviews your pull request and squash-merges it. There's no promised review time.
 
 ## License of contributions
 
-Hikayehane is licensed under [AGPL-3.0-or-later](LICENSE). You contribute under that license, and everyone receives your code under it. Once the maintainer publishes the app store permission, contributions also come in under that permission. There's no contributor license agreement: your sign-off is the record.
+Hikayehane is licensed under [AGPL-3.0-or-later](LICENSE), with the additional permissions in [LICENSE-PERMISSIONS](LICENSE-PERMISSIONS) and the name and icon terms in [NOTICE](NOTICE). The permissions let anyone ship a build through an app store on the conditions in `LICENSE-PERMISSIONS`, and link Google's Play libraries, but not Google's advertising libraries.
+
+When you sign off a commit, you state this in writing for your contribution in that commit:
+
+- You license it to the maintainer and to everyone who receives Hikayehane, under AGPL-3.0-or-later.
+- You grant the additional permissions in `LICENSE-PERMISSIONS`, as that file reads in the last commit of your pull request.
+- You accept the name and icon terms in `NOTICE` as additional terms for your contribution, as that file reads in the last commit of your pull request.
+- The license is non-exclusive, worldwide, free of charge, and lasts for the full term of copyright. It covers the rights to adapt, reproduce, distribute, perform, and communicate the contribution to the public. These are the rights in articles 21 to 25 of Turkish Law No. 5846.
+- You keep your copyright. There's no contributor license agreement and no copyright transfer.
+
+If you wrote the code as part of your job, your employer may hold the rights. Get your employer's permission before you sign off.
+
+Türkçesi: Bir commit'i `Signed-off-by` satırıyla imzaladığında, o commit'teki katkını AGPL-3.0-or-later lisansıyla ve `LICENSE-PERMISSIONS` dosyasının pull request'indeki son commit'teki hâliyle verdiği ek izinlerle bakımcıya ve Hikayehane'yi alan herkese lisanslarsın. `NOTICE` dosyasındaki ad ve simge koşullarını da pull request'indeki son commit'teki hâliyle katkın için ek koşul olarak kabul edersin. Lisans basit (münhasır olmayan) ve ücretsizdir, yer bakımından sınırsızdır, koruma süresi boyunca geçerlidir. 5846 sayılı Kanun'un 21 ila 25. maddelerindeki işleme, çoğaltma, yayma, temsil ve umuma iletim haklarını kapsar. Telif hakkın sende kalır.
 
 ## AI tools and agent files
 
@@ -115,4 +127,6 @@ Code, comments, commits, and docs are in English. The app UI is Turkish first, t
 - [Code of conduct](CODE_OF_CONDUCT.md)
 - [Security policy](SECURITY.md)
 - [License](LICENSE)
+- [Additional permissions](LICENSE-PERMISSIONS)
+- [Name and icon terms](NOTICE)
 - [Developer Certificate of Origin](https://developercertificate.org/)
