@@ -1,17 +1,19 @@
 import '../global.css';
 import '@/shared/i18n';
 
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import { useColorScheme } from 'react-native';
+import { Stack } from 'expo-router';
+import { preventAutoHideAsync } from 'expo-splash-screen';
+
+import { reportError } from '@/shared/lib/report-error';
+import { AppRoot } from '@/shared/ui';
+
+// At module scope, before the first render: AppRoot hides the splash once the font is ready.
+void preventAutoHideAsync().catch(reportError);
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack />
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <AppRoot>
+      <Stack screenOptions={{ headerShown: false }} />
+    </AppRoot>
   );
 }

@@ -243,6 +243,121 @@ describe('literal strings in JSX (D-26)', () => {
   });
 });
 
+describe('text accessibility (D-23)', () => {
+  const header = "import { Text } from 'react-native';\n\n";
+  const component = (jsx) => `${header}export function Label() {\n  return ${jsx};\n}\n`;
+
+  test('allowFontScaling={false} is reported', async () => {
+    await assertReports(
+      'src/shared/ui/label.tsx',
+      component('<Text allowFontScaling={false} />'),
+      'no-restricted-syntax',
+    );
+  });
+
+  test('allowFontScaling: false in an options object is reported', async () => {
+    await assertReports(
+      'src/app/_layout.tsx',
+      "import { Tabs } from 'expo-router';\n\n" +
+        'export default function Layout() {\n  return <Tabs screenOptions={{ tabBarAllowFontScaling: false }} />;\n}\n',
+      'no-restricted-syntax',
+    );
+  });
+
+  test('allowFontScaling={false} is reported outside the i18n files', async () => {
+    await assertReports(
+      'src/shared/ui/label.test.tsx',
+      component('<Text allowFontScaling={false} />'),
+      'no-restricted-syntax',
+    );
+  });
+
+  for (const transform of ['uppercase', 'lowercase', 'capitalize']) {
+    test(`the ${transform} class is reported`, async () => {
+      await assertReports(
+        'src/features/player/components/label.tsx',
+        component(`<Text className="text-sm ${transform}" />`),
+        'no-restricted-syntax',
+      );
+    });
+  }
+
+  test('a case class with a variant prefix is reported', async () => {
+    await assertReports(
+      'src/shared/ui/label.tsx',
+      component('<Text className="md:uppercase" />'),
+      'no-restricted-syntax',
+    );
+  });
+
+  test('a case class inside a className expression is reported', async () => {
+    await assertReports(
+      'src/shared/ui/label.tsx',
+      `${header}export function Label({ on }: { on: boolean }) {\n  return <Text className={on ? 'uppercase' : 'font-bold'} />;\n}\n`,
+      'no-restricted-syntax',
+    );
+  });
+
+  test('a case class in a className template literal is reported', async () => {
+    await assertReports(
+      'src/shared/ui/label.tsx',
+      `${header}export function Label({ size }: { size: string }) {\n  return <Text className={\`\${size} capitalize\`} />;\n}\n`,
+      'no-restricted-syntax',
+    );
+  });
+
+  test('a case class in another *ClassName prop is reported', async () => {
+    await assertReports(
+      'src/shared/ui/list.tsx',
+      "import { ScrollView } from 'react-native';\n\n" +
+        'export function List() {\n  return <ScrollView contentContainerClassName="uppercase" />;\n}\n',
+      'no-restricted-syntax',
+    );
+  });
+
+  test('textTransform in a style prop is reported', async () => {
+    await assertReports(
+      'src/shared/ui/label.tsx',
+      component("<Text style={{ textTransform: 'uppercase' }} />"),
+      'no-restricted-syntax',
+    );
+  });
+
+  test('textTransform in a style object is reported', async () => {
+    await assertReports(
+      'src/shared/ui/styles.ts',
+      "import { StyleSheet } from 'react-native';\n\n" +
+        "export const styles = StyleSheet.create({ label: { 'textTransform': 'lowercase' } });\n",
+      'no-restricted-syntax',
+    );
+  });
+
+  test('a navigation title literal is still reported next to these rules', async () => {
+    await assertReports(
+      'src/app/index.tsx',
+      "import { Stack } from 'expo-router';\n\n" +
+        "export default function Home() {\n  return <Stack.Screen options={{ title: 'Ana sayfa' }} />;\n}\n",
+      'no-restricted-syntax',
+    );
+  });
+
+  test('normal classes and allowFontScaling are clean', async () => {
+    await assertClean(
+      'src/shared/ui/label.tsx',
+      component(
+        '<Text allowFontScaling className="normal-case text-uppercase-not uppercase-ish font-bold text-text-muted" />',
+      ),
+    );
+  });
+
+  test('a case word outside a className is clean', async () => {
+    await assertClean(
+      'src/shared/lib/case.ts',
+      "export const mode = 'uppercase';\nexport const scaling = { allowFontScaling: true };\n",
+    );
+  });
+});
+
 describe('suppressions (D-11)', () => {
   test('an ESLint directive is reported and has no effect', async () => {
     const messages = await lint(

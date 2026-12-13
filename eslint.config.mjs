@@ -80,6 +80,31 @@ const NAV_TITLE_LITERAL =
   `Property[key.name=${NAV_TITLE_KEYS}] > ` +
   ':matches(Literal[value=/\\S/], TemplateLiteral[expressions.length=0]).value';
 
+// D-23: text follows the user's font size and keeps the case it was written in.
+// A case transform turns `i` into `I` instead of `İ` and makes screen readers
+// spell words out. Class checks cover string and template literals inside a
+// `className` or `*ClassName` prop; classes built in a variable outside the JSX
+// are not caught.
+const FONT_SCALING = '/^(allowFontScaling|[a-zA-Z]+AllowFontScaling)$/';
+const CLASS_PROP = 'JSXAttribute[name.name=/^(className|[a-zA-Z]+ClassName)$/]';
+const CASE_CLASS = '/(^|\\s)([\\w-]+:)*!?(uppercase|lowercase|capitalize)(\\s|$)/';
+const TEXT_A11Y_SYNTAX = [
+  {
+    selector:
+      `:matches(JSXAttribute[name.name=${FONT_SCALING}] > JSXExpressionContainer, ` +
+      `Property[key.name=${FONT_SCALING}]) > Literal[value=false]`,
+    message: 'Text must scale with the system font size; remove allowFontScaling false.',
+  },
+  {
+    selector: `${CLASS_PROP} :matches(Literal[value=${CASE_CLASS}], TemplateElement[value.raw=${CASE_CLASS}])`,
+    message: 'Write text in sentence case; case classes break Turkish İ and screen readers.',
+  },
+  {
+    selector: ':matches(Property[key.name="textTransform"], Property[key.value="textTransform"])',
+    message: 'Write text in sentence case; textTransform breaks Turkish İ and screen readers.',
+  },
+];
+
 export default defineConfig([
   globalIgnores([
     'node_modules/**',
@@ -149,6 +174,10 @@ export default defineConfig([
     },
   },
   {
+    files: ['src/**/*.ts', 'src/**/*.tsx'],
+    rules: { 'no-restricted-syntax': ['error', ...TEXT_A11Y_SYNTAX] },
+  },
+  {
     // D-26: visible text and accessibility text go through t().
     files: ['src/app/**/*.tsx', 'src/features/**/*.tsx', 'src/shared/**/*.tsx'],
     ignores: ['**/*.test.tsx', '**/__tests__/**'],
@@ -171,8 +200,10 @@ export default defineConfig([
           },
         },
       ],
+      // This block replaces the options above, so it repeats the D-23 selectors.
       'no-restricted-syntax': [
         'error',
+        ...TEXT_A11Y_SYNTAX,
         {
           selector: NAV_TITLE_LITERAL,
           message: 'Navigation titles are visible text; pass them through t().',

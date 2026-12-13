@@ -56,3 +56,42 @@ describe('i18n', () => {
     expect(i18n.t('appName')).toBe('Hikayehane');
   });
 });
+
+describe('namespaces', () => {
+  function leaves(value: unknown): string[] {
+    if (typeof value === 'string') return [value];
+    if (typeof value === 'object' && value !== null) return Object.values(value).flatMap(leaves);
+    return [];
+  }
+
+  it('registers the shell namespaces', () => {
+    const i18n = loadI18n(deviceLocale('tr', 'TR'));
+    const ns = i18n.options.ns;
+
+    expect(typeof ns === 'string' ? [ns] : [...(ns ?? [])].sort()).toEqual([
+      'common',
+      'discover',
+      'library',
+      'profile',
+      'studio',
+    ]);
+  });
+
+  it('names the four tabs', () => {
+    const i18n = loadI18n(deviceLocale('tr', 'TR'));
+
+    expect(
+      (['home', 'library', 'tell', 'profile'] as const).map((tab) => i18n.t(`tabs.${tab}`)),
+    ).toEqual(['Keşfet', 'Kitaplık', 'Anlat', 'Profil']);
+  });
+
+  it('spells hikâye with the circumflex in every namespace', () => {
+    const i18n = loadI18n(deviceLocale('tr', 'TR'));
+    const texts = ['common', 'discover', 'library', 'profile', 'studio'].flatMap((ns) =>
+      leaves(i18n.getResourceBundle('tr', ns)),
+    );
+
+    expect(texts.length).toBeGreaterThan(0);
+    expect(texts.filter((text) => /hikaye/i.test(text) && text !== 'Hikayehane')).toEqual([]);
+  });
+});

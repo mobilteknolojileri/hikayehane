@@ -1,3 +1,9 @@
 {
-  "appName": "Hikayehane"
+  "appName": "Hikayehane",
+  "tabs": {
+    "home": "Keşfet",
+    "library": "Kitaplık",
+    "tell": "Anlat",
+    "profile": "Profil"
+  }
 }

@@ -1,0 +1,190 @@
+{
+  "original": [
+    {
+      "from": "#4A1FB8",
+      "to": "#8A2BD0",
+      "shade": "#2C1078",
+      "accent": "#FFC94D",
+      "ink": "#FFFFFF",
+      "tint": "#24124F",
+      "wash": "#ECE4FC"
+    },
+    {
+      "from": "#33299E",
+      "to": "#7139D4",
+      "shade": "#18165C",
+      "accent": "#FF8FB8",
+      "ink": "#FFFFFF",
+      "tint": "#1A1747",
+      "wash": "#E6E4FA"
+    },
+    {
+      "from": "#5A1A73",
+      "to": "#A8327F",
+      "shade": "#380C4A",
+      "accent": "#7EE6C8",
+      "ink": "#FFFFFF",
+      "tint": "#2A1031",
+      "wash": "#F5E3F2"
+    },
+    {
+      "from": "#A58BFF",
+      "to": "#D9A6FF",
+      "shade": "#C3A8FF",
+      "accent": "#3A1590",
+      "ink": "#1E0B45",
+      "tint": "#22134A",
+      "wash": "#EFE8FF"
+    },
+    {
+      "from": "#6A1FE0",
+      "to": "#C02BB8",
+      "shade": "#3F0F8A",
+      "accent": "#3EE6F0",
+      "ink": "#FFFFFF",
+      "tint": "#250E52",
+      "wash": "#F1E5FB"
+    }
+  ],
+  "real": [
+    {
+      "from": "#9A1B3C",
+      "to": "#C9461E",
+      "shade": "#6E140F",
+      "accent": "#FFD27A",
+      "ink": "#FFFFFF",
+      "tint": "#3A120C",
+      "wash": "#FDE6DD"
+    },
+    {
+      "from": "#9C1E45",
+      "to": "#C93A48",
+      "shade": "#5E0E2B",
+      "accent": "#FFB59A",
+      "ink": "#FFFFFF",
+      "tint": "#3A0D1C",
+      "wash": "#FCE4E8"
+    },
+    {
+      "from": "#FF8A65",
+      "to": "#FFB48A",
+      "shade": "#FF9B76",
+      "accent": "#2B1B6B",
+      "ink": "#2E0F06",
+      "tint": "#3B160C",
+      "wash": "#FFE9DF"
+    },
+    {
+      "from": "#8A2A14",
+      "to": "#A44619",
+      "shade": "#5A1A0C",
+      "accent": "#9FE2D0",
+      "ink": "#FFF3E3",
+      "tint": "#33140A",
+      "wash": "#FBE8DB"
+    },
+    {
+      "from": "#FF7A7A",
+      "to": "#FFB067",
+      "shade": "#FF9A80",
+      "accent": "#4A1150",
+      "ink": "#2A0A10",
+      "tint": "#3A1216",
+      "wash": "#FFE6E2"
+    }
+  ],
+  "classic": [
+    {
+      "from": "#173887",
+      "to": "#2F5FD0",
+      "shade": "#0A1A42",
+      "accent": "#F2C14E",
+      "ink": "#FFFFFF",
+      "tint": "#0F1C3D",
+      "wash": "#E3EAF8"
+    },
+    {
+      "from": "#0B4A6E",
+      "to": "#12719A",
+      "shade": "#062F48",
+      "accent": "#FF9F6E",
+      "ink": "#FFFFFF",
+      "tint": "#0B2233",
+      "wash": "#DFEFF6"
+    },
+    {
+      "from": "#2B3680",
+      "to": "#3A4796",
+      "shade": "#10143A",
+      "accent": "#E9D8A6",
+      "ink": "#FFF6E0",
+      "tint": "#131838",
+      "wash": "#E7E8F6"
+    },
+    {
+      "from": "#6FA8FF",
+      "to": "#9CC8FF",
+      "shade": "#86B8FF",
+      "accent": "#0D2C74",
+      "ink": "#0A1A3A",
+      "tint": "#0E1E3A",
+      "wash": "#E4F0FF"
+    },
+    {
+      "from": "#1C3AA8",
+      "to": "#3366E0",
+      "shade": "#0F2270",
+      "accent": "#7FF0D0",
+      "ink": "#FFFFFF",
+      "tint": "#101C45",
+      "wash": "#E2E8FC"
+    }
+  ],
+  "tale": [
+    {
+      "from": "#0E4F4A",
+      "to": "#23804A",
+      "shade": "#083A26",
+      "accent": "#FFD166",
+      "ink": "#FFFFFF",
+      "tint": "#0C2A1E",
+      "wash": "#DDF3E6"
+    },
+    {
+      "from": "#2D5A1C",
+      "to": "#557A1C",
+      "shade": "#1A3A0E",
+      "accent": "#FFA3C2",
+      "ink": "#FFFFFF",
+      "tint": "#16260C",
+      "wash": "#E9F2D9"
+    },
+    {
+      "from": "#0A5560",
+      "to": "#137A63",
+      "shade": "#063A42",
+      "accent": "#FFB070",
+      "ink": "#FFFFFF",
+      "tint": "#0A2628",
+      "wash": "#DCF1EE"
+    },
+    {
+      "from": "#7ED6A0",
+      "to": "#A3D46A",
+      "shade": "#92DB8E",
+      "accent": "#114B3B",
+      "ink": "#0B2618",
+      "tint": "#0C2A1E",
+      "wash": "#E2F6E8"
+    },
+    {
+      "from": "#144538",
+      "to": "#1F5E4A",
+      "shade": "#0A2A22",
+      "accent": "#D4F36A",
+      "ink": "#FFFFFF",
+      "tint": "#0A221C",
+      "wash": "#E0F2EA"
+    }
+  ]
+}

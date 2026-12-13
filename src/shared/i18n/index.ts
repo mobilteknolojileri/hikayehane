@@ -3,9 +3,13 @@ import { createInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
 import common from './locales/tr/common.json';
+import discover from './locales/tr/discover.json';
+import library from './locales/tr/library.json';
+import profile from './locales/tr/profile.json';
+import studio from './locales/tr/studio.json';
 
 export const defaultNS = 'common';
-export const resources = { tr: { common } } as const;
+export const resources = { tr: { common, discover, library, profile, studio } } as const;
 
 const supportedLanguages = ['tr'] as const;
 type SupportedLanguage = (typeof supportedLanguages)[number];
@@ -27,7 +31,7 @@ void i18n.use(initReactI18next).init({
   supportedLngs: supportedLanguages,
   resources,
   defaultNS,
-  ns: [defaultNS],
+  ns: Object.keys(resources.tr),
   initAsync: false,
   interpolation: { escapeValue: false },
 });
