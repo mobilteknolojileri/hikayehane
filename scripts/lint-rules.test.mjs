@@ -264,6 +264,29 @@ describe('text accessibility (D-23)', () => {
     );
   });
 
+  test('maxFontSizeMultiplier is reported in a feature file', async () => {
+    await assertReports(
+      'src/features/discover/components/label.tsx',
+      component('<Text maxFontSizeMultiplier={1} />'),
+      'no-restricted-syntax',
+    );
+  });
+
+  test('maxFontSizeMultiplier is clean in the tab bar, whose labels are capped', async () => {
+    await assertClean(
+      'src/shared/ui/tab-bar/tab-bar.tsx',
+      component('<Text maxFontSizeMultiplier={1.3} />'),
+    );
+  });
+
+  test('allowFontScaling={false} is still reported in the tab bar', async () => {
+    await assertReports(
+      'src/shared/ui/tab-bar/tab-bar.tsx',
+      component('<Text allowFontScaling={false} />'),
+      'no-restricted-syntax',
+    );
+  });
+
   test('allowFontScaling={false} is reported outside the i18n files', async () => {
     await assertReports(
       'src/shared/ui/label.test.tsx',

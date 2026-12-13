@@ -105,6 +105,19 @@ const TEXT_A11Y_SYNTAX = [
   },
 ];
 
+// D-59: the tab bar's labels stop growing at 1.3 times. Nowhere else may cap text.
+const FONT_CAP = '/^(maxFontSizeMultiplier|[a-zA-Z]+MaxFontSizeMultiplier)$/';
+const FONT_CAP_SYNTAX = {
+  selector: `:matches(JSXAttribute[name.name=${FONT_CAP}], Property[key.name=${FONT_CAP}])`,
+  message: 'Text must follow the system font size; only the tab bar caps it (D-59).',
+};
+const TAB_BAR_FILES = ['src/shared/ui/tab-bar/**/*.tsx'];
+
+const NAV_TITLE_SYNTAX = {
+  selector: NAV_TITLE_LITERAL,
+  message: 'Navigation titles are visible text; pass them through t().',
+};
+
 export default defineConfig([
   globalIgnores([
     'node_modules/**',
@@ -175,7 +188,7 @@ export default defineConfig([
   },
   {
     files: ['src/**/*.ts', 'src/**/*.tsx'],
-    rules: { 'no-restricted-syntax': ['error', ...TEXT_A11Y_SYNTAX] },
+    rules: { 'no-restricted-syntax': ['error', ...TEXT_A11Y_SYNTAX, FONT_CAP_SYNTAX] },
   },
   {
     // D-26: visible text and accessibility text go through t().
@@ -201,15 +214,13 @@ export default defineConfig([
         },
       ],
       // This block replaces the options above, so it repeats the D-23 selectors.
-      'no-restricted-syntax': [
-        'error',
-        ...TEXT_A11Y_SYNTAX,
-        {
-          selector: NAV_TITLE_LITERAL,
-          message: 'Navigation titles are visible text; pass them through t().',
-        },
-      ],
+      'no-restricted-syntax': ['error', ...TEXT_A11Y_SYNTAX, FONT_CAP_SYNTAX, NAV_TITLE_SYNTAX],
     },
+  },
+  {
+    // D-59: the same rules for the tab bar, without the font cap ban.
+    files: TAB_BAR_FILES,
+    rules: { 'no-restricted-syntax': ['error', ...TEXT_A11Y_SYNTAX, NAV_TITLE_SYNTAX] },
   },
   ...layerBoundaries,
   prettier,

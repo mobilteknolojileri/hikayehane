@@ -1,4 +1,5 @@
 import { screen } from '@testing-library/react-native';
+import { BottomTabBarHeightContext } from 'expo-router/tabs';
 
 import { renderWithProviders } from '@/test/render';
 
@@ -16,6 +17,18 @@ describe('ProfileScreen', () => {
         'Dinlemek için hesap gerekmez. Giriş yaparsan kitaplığını başka telefonda da görürsün.',
       ),
     ).toBeOnTheScreen();
+  });
+
+  it('leaves room for the tab bar under its content', async () => {
+    await renderWithProviders(
+      <BottomTabBarHeightContext.Provider value={96}>
+        <ProfileScreen />
+      </BottomTabBarHeightContext.Provider>,
+    );
+
+    expect(screen.getByTestId('profile-screen').props.contentContainerStyle).toEqual({
+      paddingBottom: 116,
+    });
   });
 
   it('keeps the sign-in button disabled and says sign-in opens soon', async () => {

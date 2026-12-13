@@ -8,5 +8,6 @@ export { PillButton, type PillButtonProps } from './pill-button';
 export { PlaybackGlyph, type PlaybackGlyphProps } from './playback-glyph';
 export { SafeContainer, type SafeContainerProps } from './safe-container';
 export { SignInCard, type SignInCardProps } from './sign-in-card';
+export { FloatingTabBar, useTabBarSpace } from './tab-bar';
 export { TabStack, type TabStackProps } from './tab-stack';
 export * from './theme';

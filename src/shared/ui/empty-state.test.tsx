@@ -1,4 +1,5 @@
 import { screen } from '@testing-library/react-native';
+import { BottomTabBarHeightContext } from 'expo-router/tabs';
 import { Text } from 'react-native';
 
 import { renderWithProviders } from '@/test/render';
@@ -33,6 +34,18 @@ describe('EmptyState', () => {
         new RegExp(`(^|\\s)${name}(\\s|$)`),
       );
     }
+  });
+
+  it('leaves room for the tab bar under its content', async () => {
+    await renderWithProviders(
+      <BottomTabBarHeightContext.Provider value={96}>
+        <EmptyState icon="library" title="empty-title" body="empty-body" />
+      </BottomTabBarHeightContext.Provider>,
+    );
+
+    expect(screen.getByTestId('empty-state').props.contentContainerStyle).toEqual({
+      paddingBottom: 128,
+    });
   });
 
   it('draws the title in the display font', async () => {
