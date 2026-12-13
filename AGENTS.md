@@ -6,6 +6,7 @@ Hikayehane is an open-source mobile app for stories told in real human voices. A
 
 - Work like a surgeon. Read the task and the code before you change anything, change only what the task needs, and leave unrelated code alone.
 - Write senior-quality code: strict types, clear names, errors handled where they occur, no dead code.
+- Never commit a secret or a production limit value, such as a moderation threshold or a spam limit. Public code shouldn't reveal the limits that stop abuse.
 - Never silence a check. `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, and `any` are banned, so fix the cause. A hook blocks them.
 - Write the test before the logic it covers, and watch it fail first.
 - Show evidence. A task is done when you can show the command you ran and its output, or a screenshot for UI work.
@@ -18,7 +19,7 @@ Everything in the repo is English: code, comments, commits, docs, and agent file
 
 ## Docs
 
-- Public: `README.md`, `AGENTS.md`, and the contributor docs.
+- Public: `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, and the issue and pull request templates in `.github/`.
 - Owner only, gitignored: `docs/private/` holds the product spec, the architecture, decisions (`D-NN`), and tasks (`T-NN`). `docs/analysis/` holds competitor research.
 - Open gitignored docs by path, since a search from the repo root can skip them.
 - If you don't have `docs/private/`, follow this file and the code.
@@ -34,6 +35,7 @@ Conventional Commits, enforced by commitlint (`commitlint.config.js`). The heade
 - `pnpm check` runs every gate in order: `format:check`, `lint`, `typecheck`, `test:coverage`, `test:repo`, `check:locales`, and `check:licenses`. The pre-push hook and CI run it too.
 - `pnpm test` runs Jest. `pnpm test:coverage` also enforces the coverage threshold.
 - `pnpm check:licenses` fails when a production dependency's license isn't compatible with AGPL-3.0-or-later.
+- `pnpm check:dco [range]` fails when a commit in the range has no DCO sign-off from its author or committer. CI runs it on every pull request except Renovate's. It isn't part of `pnpm check`.
 - `pnpm test:repo` runs the `node:test` suites for the Claude hooks, the lint rules, and the repo scripts.
 - `pnpm format` formats the repo with Prettier.
 - The pre-commit hook runs Prettier, ESLint, and gitleaks on staged files, so `gitleaks` must be on your PATH.

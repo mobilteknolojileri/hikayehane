@@ -71,6 +71,11 @@ jobs:
           PR_TITLE: ${{ github.event.pull_request.title }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: printf '%s\n' "$PR_TITLE (#$PR_NUMBER)" | pnpm exec commitlint
+      # D-88: the PR's own commits, HEAD^1..HEAD^2 on the merge checkout. The
+      # bot is skipped by login, since a commit email can be forged.
+      - name: Check the DCO sign-offs
+        if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'renovate[bot]'
+        run: pnpm check:dco
       - name: Lint the pushed commits
         if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
         env:

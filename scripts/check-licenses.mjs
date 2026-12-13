@@ -7,7 +7,9 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// SPDX ids that can ship inside an AGPL-3.0-or-later app.
+// SPDX ids that can ship inside an AGPL-3.0-or-later app. The GPL family is
+// left out because the app-store permission can't cover third-party copyleft
+// code (D-89), so such a package needs a named exception.
 export const ALLOWED_LICENSES = new Set([
   'MIT',
   'ISC',
@@ -21,25 +23,6 @@ export const ALLOWED_LICENSES = new Set([
   'MPL-2.0',
   'Python-2.0',
   'CC-BY-4.0',
-  'LGPL-2.1-only',
-  'LGPL-2.1-or-later',
-  'LGPL-3.0-only',
-  'LGPL-3.0-or-later',
-  'GPL-3.0-only',
-  'GPL-3.0-or-later',
-  'AGPL-3.0-only',
-  'AGPL-3.0-or-later',
-  'GPL-2.0-or-later',
-  // Deprecated SPDX ids that old packages still use.
-  'GPL-2.0+',
-  'GPL-3.0',
-  'GPL-3.0+',
-  'LGPL-2.1',
-  'LGPL-2.1+',
-  'LGPL-3.0',
-  'LGPL-3.0+',
-  'AGPL-3.0',
-  'AGPL-3.0+',
 ]);
 
 // Package name to `{ license, reason }`. Only for a license that is clearly

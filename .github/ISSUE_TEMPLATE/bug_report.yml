@@ -1,0 +1,57 @@
+name: Bug report
+description: Something in the app or the repo doesn't work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Report a security vulnerability through [private vulnerability reporting](https://github.com/mobilteknolojileri/hikayehane/security/advisories/new) instead, and report a story or other content with the report option in the app.
+
+        Bu formu Türkçe de doldurabilirsin.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the Keşfet tab.
+        2. Tap the first story.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version or commit
+      description: The version from the store, or the commit you built from.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and Android version
+      placeholder: Pixel 8, Android 16
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot or recording
+      description: Drag a file here. Leave out anything personal.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: This isn't a security vulnerability.
+          required: true
+        - label: This isn't a report about a story or other content in the app.
+          required: true

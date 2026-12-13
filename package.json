@@ -21,6 +21,7 @@
     "test:repo": "node --test scripts/*.test.mjs .claude/hooks/guards.test.mjs",
     "check:locales": "node scripts/check-locales.mjs",
     "check:licenses": "node scripts/check-licenses.mjs",
+    "check:dco": "node scripts/check-dco.mjs",
     "check": "pnpm run format:check && pnpm run lint && pnpm run typecheck && pnpm run test:coverage && pnpm run test:repo && pnpm run check:locales && pnpm run check:licenses"
   },
   "dependencies": {

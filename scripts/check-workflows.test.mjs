@@ -431,4 +431,19 @@ describe('workflow files', () => {
     assert.match(text, /^ +PR_NUMBER: \$\{\{ github\.event\.pull_request\.number \}\}$/m);
     assert.match(text, /printf '%s\\n' "\$PR_TITLE \(#\$PR_NUMBER\)" \| pnpm exec commitlint/);
   });
+
+  // D-88: outside PRs need a sign-off. Renovate is skipped by its login, and
+  // pushes to main never run the check.
+  test('the commits job checks DCO sign-offs on pull requests only, except Renovate', () => {
+    const ci = workflows.find((file) => file.name === '.github/workflows/ci.yml');
+    assert.ok(ci, 'ci.yml is missing');
+    const step = stepsOf(jobsOf(ci.text).get('commits') ?? []).find(
+      (lines) => stepValue(lines, 'run') === 'pnpm check:dco',
+    );
+    assert.ok(step, 'the commits job has no `pnpm check:dco` step');
+    assert.equal(
+      stepValue(step, 'if'),
+      "github.event_name == 'pull_request' && github.event.pull_request.user.login != 'renovate[bot]'",
+    );
+  });
 });

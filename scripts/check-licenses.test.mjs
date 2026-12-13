@@ -34,34 +34,32 @@ function report(...packages) {
 describe('isAllowed', () => {
   test('an allowed id passes', () => {
     assert.equal(isAllowed('MIT'), true);
-    assert.equal(isAllowed('AGPL-3.0-or-later'), true);
+    assert.equal(isAllowed('Apache-2.0'), true);
   });
 
   test('an id outside the allowlist fails', () => {
     assert.equal(isAllowed('GPL-2.0-only'), false);
   });
 
-  test('deprecated and or-later GPL family ids that old packages use pass', () => {
+  test('the GPL family fails, because the store permission cannot cover it (D-89)', () => {
     for (const id of [
       'GPL-2.0-or-later',
-      'GPL-2.0+',
-      'GPL-3.0',
+      'GPL-3.0-only',
       'GPL-3.0+',
       'LGPL-2.1',
-      'LGPL-2.1+',
-      'LGPL-3.0',
-      'LGPL-3.0+',
-      'AGPL-3.0',
-      'AGPL-3.0+',
+      'LGPL-3.0-or-later',
+      'AGPL-3.0-only',
+      'AGPL-3.0-or-later',
     ]) {
-      assert.equal(isAllowed(id), true, id);
+      assert.equal(isAllowed(id), false, id);
     }
   });
 
   test('the + stays part of the id', () => {
-    assert.equal(isAllowed('GPL-2.0'), false);
-    assert.equal(isAllowed('GPL-2.0 +'), false);
-    assert.equal(isAllowed('(MIT AND GPL-2.0+)'), true);
+    const allowed = new Set(['MIT', 'EPL-2.0+']);
+    assert.equal(isAllowed('EPL-2.0', allowed), false);
+    assert.equal(isAllowed('EPL-2.0 +', allowed), false);
+    assert.equal(isAllowed('(MIT AND EPL-2.0+)', allowed), true);
   });
 
   test('WITH fails unless the exact pair is allowed', () => {

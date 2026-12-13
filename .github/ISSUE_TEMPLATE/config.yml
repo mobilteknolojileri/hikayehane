@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/mobilteknolojileri/hikayehane/security/advisories/new
+    about: Report it privately. Never open a public issue for a vulnerability.
+  - name: Report a story
+    url: https://github.com/mobilteknolojileri/hikayehane/blob/main/CONTRIBUTING.md#status
+    about: Report a story or other content with the report option in the app, not on GitHub.

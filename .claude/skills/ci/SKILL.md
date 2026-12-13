@@ -19,14 +19,14 @@ CodeQL runs from GitHub's default setup and has no file. Dependabot alerts are o
 
 ## A red job
 
-| Job                 | Run locally                                                                                                  |
-| ------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `check`             | `pnpm check`                                                                                                 |
-| `expo`              | `pnpm exec expo install --check`, then `pnpm exec expo export --platform android --output-dir <temp dir>`    |
-| `commits`           | `pnpm exec commitlint --from <base> --to HEAD`, or pipe `<PR title> (#<number>)` into `pnpm exec commitlint` |
-| `secrets`           | `gitleaks git --redact --no-banner`                                                                          |
-| `workflows`         | `actionlint`, then `zizmor .github`                                                                          |
-| `dependency-review` | Read the job summary on GitHub                                                                               |
+| Job                 | Run locally                                                                                                                                            |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `check`             | `pnpm check`                                                                                                                                           |
+| `expo`              | `pnpm exec expo install --check`, then `pnpm exec expo export --platform android --output-dir <temp dir>`                                              |
+| `commits`           | `pnpm exec commitlint --from <base> --to HEAD`, or pipe `<PR title> (#<number>)` into `pnpm exec commitlint`. Sign-offs: `pnpm check:dco <base>..HEAD` |
+| `secrets`           | `gitleaks git --redact --no-banner`                                                                                                                    |
+| `workflows`         | `actionlint`, then `zizmor .github`                                                                                                                    |
+| `dependency-review` | Read the job summary on GitHub                                                                                                                         |
 
 Read runs with `gh run list` and `gh run view <id> --log-failed`. When a job fails only on GitHub, rerun its command locally with `CI=true` first, because some tools change behavior under it (typescript-eslint turns on single-run type checking). Run actionlint at the version pinned in `ci.yml`, and zizmor at the version that the pinned `zizmor-action` installs. If they aren't on the PATH, download the release, check its SHA-256, and keep it outside the repo.
 

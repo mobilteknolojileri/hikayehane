@@ -1,0 +1,22 @@
+name: Feature request
+description: An idea for the app or the repo.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The maintainer decides what fits the app, so a good idea can still be declined. Open this issue before you write code for a feature.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What you're trying to do, and what gets in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: How you'd like it to work.
+    validations:
+      required: true
