@@ -100,7 +100,7 @@ By making a contribution to this project, I certify that:
 
 ## License of contributions
 
-Hikayehane is licensed under [AGPL-3.0-or-later](LICENSE), with the additional permissions in [LICENSE-PERMISSIONS](LICENSE-PERMISSIONS) and the name and icon terms in [NOTICE](NOTICE). The permissions let anyone ship a build through an app store on the conditions in `LICENSE-PERMISSIONS`, and link Google's Play libraries, but not Google's advertising libraries.
+Hikayehane is licensed under [AGPL-3.0-or-later](LICENSE), with the additional permissions in [LICENSE-PERMISSIONS](LICENSE-PERMISSIONS) and the name and icon terms in [NOTICE](NOTICE). The permissions let anyone ship a build through an app store on the conditions in `LICENSE-PERMISSIONS`, and link Google's Play and sign-in libraries, but not Google's advertising libraries.
 
 When you sign off a commit, you state this in writing for your contribution in that commit:
 

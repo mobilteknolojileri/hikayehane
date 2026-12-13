@@ -38,7 +38,7 @@ pnpm check
 
 ## License
 
-Copyright mobilteknolojileri and contributors. The code and docs are licensed under [AGPL-3.0-or-later](LICENSE), with [additional permissions](LICENSE-PERMISSIONS) that let anyone ship a build through an app store on the conditions in that file, and link Google's Play libraries, but not Google's advertising libraries.
+Copyright mobilteknolojileri and contributors. The code and docs are licensed under [AGPL-3.0-or-later](LICENSE), with [additional permissions](LICENSE-PERMISSIONS) that let anyone ship a build through an app store on the conditions in that file, and link Google's Play and sign-in libraries, but not Google's advertising libraries.
 
 - The Figtree font is under the SIL Open Font License 1.1, in [its `OFL.txt`](assets/fonts/Figtree/OFL.txt).
 - The code of conduct is adapted from the Contributor Covenant 3.0 and stays under CC BY-SA 4.0.

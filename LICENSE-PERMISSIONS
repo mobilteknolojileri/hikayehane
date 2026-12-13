@@ -46,11 +46,12 @@ AGPL gives. This permission limits nothing a recipient may do under the
 AGPL with the source, or with object code the recipient gets outside the
 store. Only the store's own terms may limit the copy the store delivers.
 
-2. Google Play services
+2. Google Play services and sign-in
 
 If you modify a covered work by linking or combining it with the client
 libraries that Google publishes for Android apps in the Maven groups
-com.google.android.gms and com.google.android.play, or with modified
+com.google.android.gms, com.google.android.play, and
+com.google.android.libraries.identity.googleid, or with modified
 versions of those libraries, you may convey the resulting work, even
 though Google licenses those libraries under terms that are not
 compatible with the AGPL. The Corresponding Source of the resulting
